@@ -101,7 +101,7 @@ preview="~/Library/Caches: $(bytes_to_human $T1)
 ~/.pm2/logs: $(bytes_to_human $T5)
 
 Gesamt: $(bytes_to_human $TOTAL)
-+ pm2 flush, npm cache clean, brew cleanup, raspi3/raspi2 PM2 flush"
++ pm2 flush, npm cache clean, brew cleanup"
 
 choice=$(osascript &lt;&lt;APPLESCRIPT 2&gt;/dev/null
 try
@@ -126,9 +126,6 @@ done
 command -v pm2 &gt;/dev/null 2&gt;&amp;1 &amp;&amp; pm2 flush &gt;/dev/null 2&gt;&amp;1 || true
 command -v npm &gt;/dev/null 2&gt;&amp;1 &amp;&amp; npm cache clean --force &gt;/dev/null 2&gt;&amp;1 || true
 command -v brew &gt;/dev/null 2&gt;&amp;1 &amp;&amp; brew cleanup -s &gt;/dev/null 2&gt;&amp;1 || true
-
-ssh -o ConnectTimeout=3 raspi3 'pm2 flush' &gt;/dev/null 2&gt;&amp;1 || true
-ssh -o ConnectTimeout=3 raspi2 'sudo pm2 flush' &gt;/dev/null 2&gt;&amp;1 || true
 
 after=$(free_disk_bytes)
 freed=$((after - before))

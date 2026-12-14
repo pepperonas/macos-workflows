@@ -13,7 +13,7 @@
 
 <!-- Release / status -->
 <a href="https://github.com/pepperonas/macos-workflows/releases"><img alt="Release" src="https://img.shields.io/github/v/release/pepperonas/macos-workflows?style=flat-square&logo=github"></a>
-<a href="VERSION"><img alt="Version" src="https://img.shields.io/badge/version-1.6.0-blue?style=flat-square"></a>
+<a href="VERSION"><img alt="Version" src="https://img.shields.io/badge/version-1.6.1-blue?style=flat-square"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square"></a>
 <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-keepachangelog-FF5733?style=flat-square"></a>
 
@@ -33,7 +33,7 @@
 <img alt="Repo size" src="https://img.shields.io/github/repo-size/pepperonas/macos-workflows?style=flat-square">
 
 <!-- Quality -->
-<img alt="Tests" src="https://img.shields.io/badge/tests-96%20passing-success?style=flat-square">
+<img alt="Tests" src="https://img.shields.io/badge/tests-98%20passing-success?style=flat-square">
 <img alt="Workflows" src="https://img.shields.io/badge/workflows-21-blueviolet?style=flat-square">
 <img alt="Docs" src="https://img.shields.io/badge/docs-README%20per%20workflow-informational?style=flat-square">
 <img alt="Plists" src="https://img.shields.io/badge/plists-plutil%20linted-success?style=flat-square">
@@ -108,7 +108,7 @@ Right-click any file or folder in Finder → **Quick Actions** → select the wo
 | [Copy Metadata](workflows/copy-metadata/) | Copies file metadata (type, size, dates, image dimensions) to the clipboard | None |
 | [Copy Folder Tree](workflows/copy-folder-tree/) | Copies the folder structure as a text tree to the clipboard | None (optional: `tree`) |
 | [New Textfile](workflows/new-textfile/) | Creates `Untitled.txt` in the current folder and opens it in the default editor | None |
-| [Cleanup Caches](workflows/cleanup-caches/) | Frees disk space with a confirmation dialog: clears macOS/npm/Gradle caches, user logs, PM2 logs (local + Raspis), runs `brew cleanup` & `npm cache clean`. Shows freed bytes as notification | None |
+| [Cleanup Caches](workflows/cleanup-caches/) | Frees disk space with a confirmation dialog: clears macOS/npm/Gradle caches, user logs, local PM2 logs, runs `brew cleanup` & `npm cache clean`. Shows freed bytes as notification | None |
 | [Sleep Check](workflows/sleepcheck/) | Diagnoses why the Mac won't sleep: lists active power assertions and finds orphaned Playwright/MCP automation browsers holding a "Capturing" assertion, offering to kill them via confirmation dialog | None |
 | [LoC](workflows/loc/) | Counts source-code lines in the selected folder(s) — non-empty lines in source files only (extension whitelist), skipping `.git`, `node_modules`, venvs, build output, and minified files. Shows total, file count, and top languages in a self-dismissing result window (30 s, single OK, opens nothing). Folders only | None |
 | [LoC Chart](workflows/loc-chart/) | Same counting engine as LoC, but the result appears as a floating HUD panel with an animated per-language bar chart in language brand colors — click to dismiss, auto-closes after 30 s. Falls back to a Unicode-bar dialog without the compiled panel. Folders only | None (optional: Xcode CLI Tools for the chart panel) |

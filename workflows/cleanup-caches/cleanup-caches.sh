@@ -15,7 +15,7 @@ set -eu
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 export LC_NUMERIC=C  # Force '.' as decimal separator for printf/bc
 
-CLEANUP_CACHES_VERSION="1.0.0"
+CLEANUP_CACHES_VERSION="1.1.0"
 
 BOLD='\033[1m'
 GREEN='\033[0;32m'
@@ -126,21 +126,6 @@ cmd_clean() {
     fi
 
     echo ""
-    echo -e "${BOLD}Remote PM2 flush...${NC}"
-
-    if ssh -o ConnectTimeout=3 raspi3 'pm2 flush' >/dev/null 2>&1; then
-        echo -e "  ${GREEN}✓${NC} raspi3 PM2 logs flushed"
-    else
-        echo -e "  ${YELLOW}–${NC} raspi3 unreachable, skipping"
-    fi
-
-    if ssh -o ConnectTimeout=3 raspi2 'sudo pm2 flush' >/dev/null 2>&1; then
-        echo -e "  ${GREEN}✓${NC} raspi2 PM2 logs flushed (sudo)"
-    else
-        echo -e "  ${YELLOW}–${NC} raspi2 unreachable, skipping"
-    fi
-
-    echo ""
     echo -e "${BOLD}Total freed: $(bytes_to_human "$total_freed")${NC}"
     echo -e "Disk usage: $(free_disk_summary)"
 }
@@ -165,7 +150,7 @@ TARGETS
   ~/Library/Logs        User application logs
   ~/.pm2/logs           PM2 process log files
 
-  + pm2 flush (local + raspi3 + raspi2)
+  + pm2 flush (local)
   + npm cache clean --force
   + brew cleanup -s
 EOF

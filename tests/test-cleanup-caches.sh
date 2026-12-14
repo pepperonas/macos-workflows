@@ -189,3 +189,27 @@ test_info_plist_valid() {
         return 1
     fi
 }
+
+# ----- Local only: the tool must not reach out to other hosts. A remote
+# ssh from a Quick Action would only wait out its timeout and report a
+# misleading "unreachable". Checked against comment-free source. -----
+
+_cc_code_only() { grep -v '^[[:space:]]*#' "$1"; }
+
+test_script_has_no_remote_ssh() {
+    local f="$REPO_ROOT/workflows/cleanup-caches/cleanup-caches.sh"
+    if _cc_code_only "$f" | grep -qE '(^|[^[:alnum:]_])ssh[[:space:]]'; then
+        echo "    ✗ cleanup-caches.sh still calls ssh"
+        return 1
+    fi
+}
+
+test_wflow_has_no_remote_ssh() {
+    local plist="$REPO_ROOT/workflows/cleanup-caches/Cleanup Caches.workflow/Contents/document.wflow"
+    local cmd
+    cmd=$(plutil -extract actions.0.action.ActionParameters.COMMAND_STRING raw -o - "$plist" 2>/dev/null)
+    if printf '%s\n' "$cmd" | grep -v '^[[:space:]]*#' | grep -qE '(^|[^[:alnum:]_])ssh[[:space:]]'; then
+        echo "    ✗ Quick Action still calls ssh / names a remote host"
+        return 1
+    fi
+}

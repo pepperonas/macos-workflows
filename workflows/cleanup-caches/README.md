@@ -4,8 +4,8 @@ Frees disk space by clearing macOS / npm / Gradle caches, user logs and PM2
 logs — with a confirmation dialog showing exact sizes beforehand and a
 notification showing freed bytes afterwards.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat-square)](#)
-[![Tests](https://img.shields.io/badge/tests-22%20passing-success?style=flat-square)](../../tests/)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-24%20passing-success?style=flat-square)](../../tests/)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen?style=flat-square)](#)
 
 ## Features
@@ -13,7 +13,7 @@ notification showing freed bytes afterwards.
 - **Confirmation dialog** with per-target size preview before any deletion
 - **Notification** with freed bytes and remaining free disk space afterwards
 - **Sizes-only mode** to preview without deleting
-- **Local + remote** PM2 log flushing (raspi3, raspi2 — skipped if unreachable)
+- **Local only** — never contacts other machines (the remote PM2 flush was removed in 1.1.0)
 - **Tooling integration**: `brew cleanup -s`, `npm cache clean --force`
 - **Locale-safe** (`LC_NUMERIC=C` so German commas don't break `printf %.1f`)
 - **Permission-resilient** (`du` errors on protected cache subfolders no
@@ -33,8 +33,6 @@ Plus:
 - `pm2 flush` — local PM2 log truncation
 - `npm cache clean --force` — npm cache invalidation
 - `brew cleanup -s` — old Homebrew formulae + cache
-- `ssh raspi3 'pm2 flush'` — remote PM2 logs (skipped if host unreachable)
-- `ssh raspi2 'sudo pm2 flush'` — remote PM2 logs (lichtwerk needs sudo)
 
 **Never touched:** Browser logins, cookies, documents, mail, iCloud Drive,
 `~/Documents`, `node_modules`, SSH keys, `/Library/` (system).
@@ -42,8 +40,6 @@ Plus:
 ## Requirements
 
 None — uses built-in tools (`du`, `df`, `rm`, `awk`, `bc`, `osascript`).
-SSH aliases `raspi3` / `raspi2` are optional (cleanup degrades gracefully
-when unreachable).
 
 ## Install
 

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] — 2026-12-14
+
+### Removed
+- **Cleanup Caches** no longer flushes PM2 logs on remote hosts over SSH
+  (script and Quick Action, tool version 1.1.0). The targets no longer run
+  PM2, so the step only waited out its timeout and reported a misleading
+  "unreachable". Local `pm2 flush` stays.
+
+### Added
+- Two guard tests pin that Cleanup Caches stays local: neither the script
+  nor the Quick Action may call `ssh` (comment-free source, both
+  mutation-checked).
+
 ## [1.6.0] — 2026-08-30
 
 ### Added
@@ -188,7 +201,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **File & Utility**: Copy File Path, Copy Metadata, Copy Folder Tree,
     New Textfile, Cleanup Caches
 
-[Unreleased]: https://github.com/pepperonas/macos-workflows/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/pepperonas/macos-workflows/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/pepperonas/macos-workflows/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/pepperonas/macos-workflows/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/pepperonas/macos-workflows/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/pepperonas/macos-workflows/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/pepperonas/macos-workflows/compare/v1.2.0...v1.3.0
